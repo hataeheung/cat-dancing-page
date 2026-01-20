@@ -1,0 +1,391 @@
+/* Dancing Cat Component Styles */
+
+.dancing-cat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Stage Area */
+.cat-stage {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4),
+              inset 0 -10px 30px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+/* Disco Lights */
+.disco-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.light {
+  position: absolute;
+  width: 100px;
+  height: 200px;
+  opacity: 0.3;
+  filter: blur(20px);
+}
+
+.light-1 {
+  top: -50px;
+  left: 20%;
+  background: linear-gradient(180deg, #ff6b6b, transparent);
+  animation: lightPulse 2s ease-in-out infinite;
+}
+
+.light-2 {
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #4ecdc4, transparent);
+  animation: lightPulse 2s ease-in-out infinite 0.5s;
+}
+
+.light-3 {
+  top: -50px;
+  right: 20%;
+  background: linear-gradient(180deg, #ffe66d, transparent);
+  animation: lightPulse 2s ease-in-out infinite 1s;
+}
+
+@keyframes lightPulse {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Cat Image */
+.cat-image {
+  width: 200px;
+  height: 200px;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  transition: filter 0.3s ease;
+}
+
+.cat-image:hover {
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+}
+
+/* Animation Classes */
+@keyframes dance {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  15% {
+    transform: translateY(-20px) rotate(-10deg) scale(1.05);
+  }
+  30% {
+    transform: translateY(0) rotate(10deg) scale(1);
+  }
+  45% {
+    transform: translateY(-15px) rotate(-5deg) scale(1.03);
+  }
+  60% {
+    transform: translateY(0) rotate(5deg) scale(1);
+  }
+  75% {
+    transform: translateY(-25px) rotate(-8deg) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  30% {
+    transform: translateY(-50px) scaleY(1.1);
+  }
+  50% {
+    transform: translateY(0) scaleY(0.9);
+  }
+  70% {
+    transform: translateY(-25px) scaleY(1.05);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sway {
+  0%, 100% {
+    transform: translateX(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateX(20px) rotate(5deg);
+  }
+}
+
+.dancing {
+  animation: dance 1.2s ease-in-out infinite;
+}
+
+.bouncing {
+  animation: bounce 0.8s ease-in-out infinite;
+}
+
+.spinning {
+  animation: spin 1.5s linear infinite;
+}
+
+.swaying {
+  animation: sway 1s ease-in-out infinite;
+}
+
+.paused {
+  animation-play-state: paused !important;
+}
+
+/* Floor Reflection */
+.floor-reflection {
+  position: absolute;
+  bottom: 20px;
+  width: 150px;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.2), transparent);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.play-button {
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 50px;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+}
+
+.play-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+}
+
+.play-button:active {
+  transform: translateY(0);
+}
+
+.play-button.playing {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+.play-button.playing:hover {
+  box-shadow: 0 12px 35px rgba(255, 107, 107, 0.5);
+}
+
+/* Animation Selector */
+.animation-selector {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.anim-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  color: white;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.anim-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.anim-button.active {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: white;
+  box-shadow: 0 5px 20px rgba(255, 255, 255, 0.2);
+}
+
+.anim-icon {
+  font-size: 1.5rem;
+}
+
+.anim-label {
+  font-weight: 500;
+}
+
+/* Hint Text */
+.hint {
+  margin-top: 1.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dancing-cat-container {
+    padding: 1.5rem;
+  }
+
+  .title {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cat-stage {
+    width: 280px;
+    height: 280px;
+  }
+
+  .cat-image {
+    width: 160px;
+    height: 160px;
+  }
+
+  .controls {
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .play-button {
+    padding: 0.875rem 2rem;
+    font-size: 1.1rem;
+  }
+
+  .animation-selector {
+    gap: 0.5rem;
+  }
+
+  .anim-button {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .anim-icon {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dancing-cat-container {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .cat-stage {
+    width: 240px;
+    height: 240px;
+  }
+
+  .cat-image {
+    width: 140px;
+    height: 140px;
+  }
+
+  .play-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .anim-button {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.75rem;
+  }
+
+  .anim-icon {
+    font-size: 1.1rem;
+  }
+
+  .hint {
+    font-size: 0.8rem;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .cat-image {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .play-button:hover,
+  .anim-button:hover {
+    transform: none;
+  }
+
+  .play-button:active {
+    transform: scale(0.98);
+  }
+
+  .anim-button:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .cat-image {
+    animation: none !important;
+  }
+
+  .light {
+    animation: none !important;
+  }
+}
